@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## 0.7.1 Under development
+## 0.7.1 December 10, 2026
 
 - chore: update `.gitattributes` and `.gitignore` for improved file handling and exclusions.
 - chore: standardize comments in configuration files and update dependency ignore rules.
@@ -167,7 +167,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## 0.1.0 March 06, 2024
 
-- Initial release.
-- fix(docs): improve `README.md` organization and headings for better readability.
-- fix(docs): update badges in `README.md`.
-- refactor: move `Builder::class` to `ui-awesome/html-helper`.
+- feat: initial development release.
