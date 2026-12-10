@@ -6,8 +6,8 @@ namespace UIAwesome\Html\Embedded;
 
 use InvalidArgumentException;
 use Stringable;
-use UIAwesome\Html\Attribute\{HasCrossorigin, HasFetchpriority, HasSizes};
-use UIAwesome\Html\Attribute\Values\{Attribute, Decoding, ElementAttribute, Loading, Referrerpolicy};
+use UIAwesome\Html\Attribute\{HasCrossorigin, HasDecoding, HasFetchpriority, HasSizes};
+use UIAwesome\Html\Attribute\Values\{Attribute, ElementAttribute, Loading, Referrerpolicy};
 use UIAwesome\Html\Contracts\Attribute\SrcInterface;
 use UIAwesome\Html\Core\Element\BaseVoid;
 use UIAwesome\Html\Helper\Validator;
@@ -25,6 +25,7 @@ use UnitEnum;
 final class Img extends BaseVoid implements SrcInterface
 {
     use HasCrossorigin;
+    use HasDecoding;
     use HasFetchpriority;
     use HasSizes;
 
@@ -39,25 +40,6 @@ final class Img extends BaseVoid implements SrcInterface
     public function alt(string|Stringable|UnitEnum|null $value): static
     {
         return $this->addAttribute(ElementAttribute::ALT, $value);
-    }
-
-    /**
-     * Sets the `decoding` attribute.
-     *
-     * @param string|Stringable|UnitEnum|null $value Decoding hint value. Use 'async', 'sync', or 'auto', or `null` to
-     * remove the attribute.
-     *
-     * @throws InvalidArgumentException If the value is not valid.
-     *
-     * @return static New instance with the updated `decoding` attribute.
-     *
-     * {@see Decoding} for predefined enum values.
-     */
-    public function decoding(string|Stringable|UnitEnum|null $value): static
-    {
-        Validator::oneOf($value, Decoding::cases(), ElementAttribute::DECODING);
-
-        return $this->addAttribute(ElementAttribute::DECODING, $value);
     }
 
     /**
