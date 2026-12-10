@@ -1,13 +1,14 @@
 # AI assistance
 
-The canonical package skill is [ui-awesome-html](../skills/ui-awesome-html/SKILL.md). It covers typed HTML element composition. The checkout's
-`.agents/skills/` and `.claude/skills/` links point to that single source; no client-specific copies are maintained.
+The canonical package skill is [ui-awesome-html](../skills/ui-awesome-html/SKILL.md). It covers typed HTML element
+composition. The checkout's `.agents/skills/` and `.claude/skills/` links point to that single source; no
+client-specific copies are maintained.
 
 ## Install in an application
 
 Require a `ui-awesome/html` release that contains this skill, then use the
-[one-time Composer setup](https://yii2-framework.github.io/docs/project/ai-agents/#composer-installation)
-for `llm/skills`, explicitly trust `ui-awesome/html`, and configure auto-sync before expecting dependency updates to
+[one-time Composer setup](https://yii2-framework.github.io/docs/project/ai-agents/#composer-installation) for
+`llm/skills`, explicitly trust `ui-awesome/html`, and configure auto-sync before expecting dependency updates to
 synchronize skills. Composer metadata alone does not install a synchronizer or activate a skill. Inspect the installed
 plugin version, permitted donor and synchronization result.
 
@@ -17,7 +18,8 @@ composer skills:show
 ```
 
 With manual synchronization configured, run `composer skills:update`. These commands assume the application setup is
-already authorized and complete. Installing a package under `vendor/` alone does not expose a skill at the application root.
+already authorized and complete. Installing a package under `vendor/` alone does not expose a skill at the application
+root.
 
 ### Optional npx installation
 
@@ -34,9 +36,10 @@ refreshed on upgrades. Local changes do not prove availability from a published 
 ## Discovery and activation
 
 Open a fresh session at the project root. Codex uses `.agents/skills/ui-awesome-html/` and explicit `$ui-awesome-html`;
-Claude Code uses `.claude/skills/ui-awesome-html/` and `/ui-awesome-html`. OpenCode can load the named skill through its native skill tool.
-Verify the installed client's actual discovery paths and avoid duplicate/global same-name fallbacks. Installer `--list`
-checks source discovery, not native activation. Capture a real load event and execute the task before calling it tested.
+Claude Code uses `.claude/skills/ui-awesome-html/` and `/ui-awesome-html`. OpenCode can load the named skill through its
+native skill tool. Verify the installed client's actual discovery paths and avoid duplicate/global same-name fallbacks.
+Installer `--list` checks source discovery, not native activation. Capture a real load event and execute the task before
+calling it tested.
 
 ## Example prompts
 

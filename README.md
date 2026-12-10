@@ -179,29 +179,34 @@ enum ContentMessage: string
 echo P::tag()->content(ContentMessage::GUIDANCE)->render();
 ```
 
-The enum value is HTML-encoded, not inserted as raw markup. Integer-backed enums preserve zero, and pure enums
-use their name. Multiple arguments and chained calls append content in order without mutating the original tag.
-`html()` remains the explicit API for trusted raw HTML. See [UPGRADE.md](UPGRADE.md) before upgrading custom
-implementations or overrides of `content()`.
+The enum value is HTML-encoded, not inserted as raw markup. Integer-backed enums preserve zero, and pure enums use their
+name. Multiple arguments and chained calls append content in order without mutating the original tag. `html()` remains
+the explicit API for trusted raw HTML. See [UPGRADE.md](UPGRADE.md) before upgrading custom implementations or overrides
+of `content()`.
 
 ## Documentation
 
-For detailed testing and quality workflows.
+Practical guides for typed HTML elements, package checks, and upgrades.
 
-- [Testing Guide](https://github.com/ui-awesome/html/blob/main/docs/testing.md)
+- 📦 [Upgrade Guide](https://github.com/ui-awesome/html/blob/main/UPGRADE.md)
+- 🧪 [Testing Guide](https://github.com/ui-awesome/html/blob/main/docs/testing.md)
+
+The guides and the [API reference](https://yii2-framework.github.io/docs/extensions/html/reference/) generated from the
+PHPDoc in `src/` are published at <https://yii2-framework.github.io/docs/extensions/html/>.
 
 ## AI assistance
 
 AI agents: read the [documentation index](https://yii2-framework.github.io/docs/llms.txt) and fetch the Markdown version
 of a page by appending `index.md` to its URL. The
-[AI agents guide](https://github.com/yii2-framework/docs/blob/main/src/content/docs/project/ai-agents.md) covers skill
-installation, client setup and verification.
+[AI agents guide](https://yii2-framework.github.io/docs/project/ai-agents/) covers skill installation, client setup and
+verification.
 
-- 🤖 [`ui-awesome-html` skill](https://github.com/ui-awesome/html/blob/main/docs/agents.md): typed element
-  composition, content encoding versus trusted raw HTML, immutable setters and form-control rendering contracts.
+- 🤖 [`ui-awesome-html` skill](https://github.com/ui-awesome/html/blob/main/docs/agents.md): typed element composition,
+  content encoding versus trusted raw HTML, immutable setters and form-control rendering contracts.
 
-See the [repository guides](#documentation), the [skill source](skills/ui-awesome-html/SKILL.md), the source PHPDoc and
-the [changelog](CHANGELOG.md).
+If the hosted documentation is unavailable or does not match the installed version, use the installed source PHPDoc,
+[repository guides](#documentation), [skill source](skills/ui-awesome-html/SKILL.md), and [changelog](CHANGELOG.md) for
+that revision.
 
 ## Package information
 

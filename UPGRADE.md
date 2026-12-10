@@ -16,8 +16,8 @@ $notice = Div::tag(['class' => 'notice']);
 
 ### Content method signatures
 
-`ContentInterface::content()` and `html()` now accept `UnitEnum` in addition to `string` and `Stringable`. Update
-custom implementations and overrides to accept the expanded parameter types; otherwise PHP can reject the class as
+`ContentInterface::content()` and `html()` now accept `UnitEnum` in addition to `string` and `Stringable`. Update custom
+implementations and overrides to accept the expanded parameter types; otherwise PHP can reject the class as
 incompatible. Keep the existing method bodies and return types. For example, the declarations can be:
 
 ```php
@@ -33,8 +33,8 @@ abstract class CustomContent implements ContentInterface
 
 ### Checkbox and radio selection
 
-Explicit `checked()` selections now override a raw `checked` attribute for checkbox and radio inputs and their lists.
-In particular, `checked(false)` and `checked(null)` remove the raw attribute. If no selection is configured, the raw
+Explicit `checked()` selections now override a raw `checked` attribute for checkbox and radio inputs and their lists. In
+particular, `checked(false)` and `checked(null)` remove the raw attribute. If no selection is configured, the raw
 attribute remains available as a default. Review forms that combined both settings and use the intended selection
 explicitly:
 
@@ -118,8 +118,8 @@ Element-specific attribute traits under these namespaces were removed:
 - `UIAwesome\Html\Metadata\Attribute\*`
 - `UIAwesome\Html\Table\Attribute\*`
 
-Package elements expose the supported attribute methods directly. Custom elements that imported the removed traits
-must define or compose only the attribute methods they need.
+Package elements expose the supported attribute methods directly. Custom elements that imported the removed traits must
+define or compose only the attribute methods they need.
 
 ### Attribute mutation
 

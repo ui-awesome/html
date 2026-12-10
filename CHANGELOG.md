@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - chore: update `.gitattributes` and `.gitignore` for improved file handling and exclusions.
 - chore: standardize comments in configuration files and update dependency ignore rules.
+- refactor: compose `Img::decoding()` from html-attribute `HasDecoding` and require `ui-awesome/html-attribute` `^0.8.3`.
 
 ## 0.7.0 November 14, 2026
 
