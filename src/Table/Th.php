@@ -107,7 +107,7 @@ final class Th extends BaseBlock
      */
     public function scope(string|UnitEnum|null $value): static
     {
-        Validator::oneOf($value, Scope::cases(), 'scope');
+        Validator::oneOfEnum($value, Scope::class, 'scope');
 
         return $this->addAttribute('scope', $value);
     }

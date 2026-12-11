@@ -59,7 +59,7 @@ final class Template extends BaseBlock
      */
     public function shadowRootMode(string|UnitEnum|null $value): static
     {
-        Validator::oneOf($value, ShadowRootMode::cases(), 'shadowrootmode');
+        Validator::oneOfEnum($value, ShadowRootMode::class, 'shadowrootmode');
 
         return $this->addAttribute('shadowrootmode', $value);
     }

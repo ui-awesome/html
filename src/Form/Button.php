@@ -158,7 +158,7 @@ final class Button extends BaseInline implements ValueInterface
      */
     public function popoverTargetAction(string|Stringable|UnitEnum|null $value): static
     {
-        Validator::oneOf($value, PopoverTargetAction::cases(), ElementAttribute::POPOVERTARGETACTION);
+        Validator::oneOfEnum($value, PopoverTargetAction::class, ElementAttribute::POPOVERTARGETACTION);
 
         return $this->addAttribute(ElementAttribute::POPOVERTARGETACTION, $value);
     }
@@ -176,7 +176,7 @@ final class Button extends BaseInline implements ValueInterface
      */
     public function type(string|UnitEnum|null $value): static
     {
-        Validator::oneOf($value, ButtonType::cases(), 'type');
+        Validator::oneOfEnum($value, ButtonType::class, 'type');
 
         return $this->addAttribute('type', $value);
     }

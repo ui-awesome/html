@@ -81,7 +81,7 @@ final class Dialog extends BaseBlock
      */
     public function closedby(string|UnitEnum|null $value): static
     {
-        Validator::oneOf($value, Closedby::cases(), ElementAttribute::CLOSEDBY);
+        Validator::oneOfEnum($value, Closedby::class, ElementAttribute::CLOSEDBY);
 
         return $this->addAttribute(ElementAttribute::CLOSEDBY, $value);
     }

@@ -77,13 +77,13 @@ final class Audio extends BaseBlock implements SrcInterface
                     continue;
                 }
 
-                Validator::oneOf($token, Controlslist::cases(), ElementAttribute::CONTROLSLIST);
+                Validator::oneOfEnum($token, Controlslist::class, ElementAttribute::CONTROLSLIST);
             }
 
             return $this->addAttribute(ElementAttribute::CONTROLSLIST, $value);
         }
 
-        Validator::oneOf($value, Controlslist::cases(), ElementAttribute::CONTROLSLIST);
+        Validator::oneOfEnum($value, Controlslist::class, ElementAttribute::CONTROLSLIST);
 
         return $this->addAttribute(ElementAttribute::CONTROLSLIST, $value);
     }
@@ -138,7 +138,7 @@ final class Audio extends BaseBlock implements SrcInterface
      */
     public function preload(string|UnitEnum|null $value): static
     {
-        Validator::oneOf($value, Preload::cases(), ElementAttribute::PRELOAD);
+        Validator::oneOfEnum($value, Preload::class, ElementAttribute::PRELOAD);
 
         return $this->addAttribute(ElementAttribute::PRELOAD, $value);
     }
