@@ -71,8 +71,6 @@ final class Optgroup extends BaseBlock
      * @param string[] $values Normalized selected values.
      *
      * @return static New instance with the updated selected values.
-     *
-     * @internal
      */
     public function selectedValues(array $values): static
     {

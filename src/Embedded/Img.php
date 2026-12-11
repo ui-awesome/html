@@ -93,7 +93,7 @@ final class Img extends BaseVoid implements SrcInterface
      */
     public function loading(string|Stringable|UnitEnum|null $value): static
     {
-        Validator::oneOf($value, Loading::cases(), ElementAttribute::LOADING);
+        Validator::oneOfEnum($value, Loading::class, ElementAttribute::LOADING);
 
         return $this->addAttribute(ElementAttribute::LOADING, $value);
     }
@@ -111,7 +111,7 @@ final class Img extends BaseVoid implements SrcInterface
      */
     public function referrerpolicy(string|Stringable|UnitEnum|null $value): static
     {
-        Validator::oneOf($value, Referrerpolicy::cases(), Attribute::REFERRERPOLICY);
+        Validator::oneOfEnum($value, Referrerpolicy::class, Attribute::REFERRERPOLICY);
 
         return $this->addAttribute(Attribute::REFERRERPOLICY, $value);
     }

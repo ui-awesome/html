@@ -70,7 +70,7 @@ final class InputColor extends BaseInput implements ValueInterface
      */
     public function colorspace(string|UnitEnum|null $value): static
     {
-        Validator::oneOf($value, Colorspace::cases(), 'colorspace');
+        Validator::oneOfEnum($value, Colorspace::class, 'colorspace');
 
         return $this->addAttribute('colorspace', $value);
     }

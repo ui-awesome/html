@@ -80,7 +80,7 @@ final class Form extends BaseBlock
      */
     public function enctype(string|UnitEnum|null $value): static
     {
-        Validator::oneOf($value, Enctype::cases(), 'enctype');
+        Validator::oneOfEnum($value, Enctype::class, 'enctype');
 
         return $this->addAttribute('enctype', $value);
     }
@@ -99,7 +99,7 @@ final class Form extends BaseBlock
      */
     public function method(string|UnitEnum|null $value): static
     {
-        Validator::oneOf($value, Method::cases(), 'method');
+        Validator::oneOfEnum($value, Method::class, 'method');
 
         return $this->addAttribute('method', $value);
     }

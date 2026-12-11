@@ -95,8 +95,6 @@ final class ChoiceItem
      * @param mixed[] $labelAttributes Default attributes applied to the item label.
      *
      * @return string Rendered HTML for the item input and its label.
-     *
-     * @internal
      */
     public function render(
         InputCheckbox|InputRadio $input,

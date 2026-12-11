@@ -38,8 +38,6 @@ final class Option extends BaseBlock implements ValueInterface
      * @param string[] $values Normalized selected values.
      *
      * @return static New instance with the resolved `selected` attribute.
-     *
-     * @internal
      */
     public function selectedValues(array $values): static
     {

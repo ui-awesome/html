@@ -145,7 +145,7 @@ final class TextArea extends BaseBlock implements FormControlInterface, Placehol
      */
     public function wrap(string|UnitEnum|null $value): static
     {
-        Validator::oneOf($value, Wrap::cases(), 'wrap');
+        Validator::oneOfEnum($value, Wrap::class, 'wrap');
 
         return $this->addAttribute('wrap', $value);
     }

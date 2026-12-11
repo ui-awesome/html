@@ -52,7 +52,7 @@ final class Track extends BaseVoid implements SrcInterface
      */
     public function kind(string|UnitEnum|null $value): static
     {
-        Validator::oneOf($value, Kind::cases(), ElementAttribute::KIND);
+        Validator::oneOfEnum($value, Kind::class, ElementAttribute::KIND);
 
         return $this->addAttribute(ElementAttribute::KIND, $value);
     }
