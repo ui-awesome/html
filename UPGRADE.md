@@ -77,7 +77,7 @@ across several releases, apply them in order, oldest first.
   and the date and time inputs keep their text in `max()` and `min()`.
 - **Passes an empty string to an attribute that needs a value**, such as `src()`, `action()`, `name()`, `for()`,
   `width()`, `max()`, `Button::type()`, `Link::href()`, `crossorigin()`, `preload()` or `capture()`. It throws
-  `InvalidArgumentException`. Pass `null`, or `anonymous` to `crossorigin()` for what the empty value meant.
+  `InvalidArgumentException`. Pass `null`.
 - **Passes an empty string to `alt()`, `headers()`, `value()`, `Iframe::sandbox()` or `href()` of `A` or `Base` to leave
   it out.** It renders `name=""`, and `sandbox=""` applies every restriction. Pass `null`.
 - **Passes several IDs to `commandfor()`, `Label::for()`, `form()`, `list()` or `popoverTarget()`.** They take one ID.
