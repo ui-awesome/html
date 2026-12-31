@@ -54,7 +54,7 @@ Use the installed source, show executable checks, and do not install dependencie
 Natural selection, without naming the skill:
 
 ```text
-How do I compose an HTML document and form controls with ui-awesome/html without treating html() as a sanitizer?
+How do I compose an HTML document and form controls with ui-awesome/html without treating Markup as a sanitizer?
 Include a runnable normal case, a boundary case and a deliberate invalid-input or unsupported-capability case.
 ```
 

@@ -18,19 +18,13 @@
         }
     ],
     "require": {
-        "php": "^8.3",
-        "ext-mbstring": "*",
-        "ui-awesome/html-attribute": "^0.8.3",
-        "ui-awesome/html-contracts": "^0.2.3",
-        "ui-awesome/html-core": "^0.9",
-        "ui-awesome/html-helper": "^0.7.9",
-        "ui-awesome/html-interop": "^0.4",
-        "ui-awesome/html-mixin": "^0.8.3"
+        "php": "^8.4",
+        "ui-awesome/html-core": "^0.10",
+        "ui-awesome/html-helper": "^0.9"
     },
     "require-dev": {
         "infection/infection": "^0.35",
-        "maglnet/composer-require-checker": "^4.1",
-        "php-forge/coding-standard": "^0.3",
+        "php-forge/coding-standard": "^0.4",
         "php-forge/support": "^0.3",
         "phpstan/extension-installer": "^1.4",
         "phpstan/phpstan": "^2.2",
@@ -39,17 +33,17 @@
     },
     "autoload": {
         "psr-4": {
-            "UIAwesome\\Html\\": "src"
+            "uiawesome\\html\\": "src"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "UIAwesome\\Html\\Tests\\": "tests"
+            "uiawesome\\html\\tests\\": "tests"
         }
     },
     "extra": {
         "branch-alias": {
-            "dev-main": "0.8.x-dev"
+            "dev-main": "0.9.x-dev"
         },
         "skills": {
             "source": "skills"

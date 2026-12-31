@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace UIAwesome\Html\Tests;
+namespace uiawesome\html\tests;
 
 use Closure;
 use InvalidArgumentException;
@@ -11,12 +11,12 @@ use PHPUnit\Framework\TestCase;
 use ReflectionClass;
 use ReflectionMethod;
 use Stringable;
-use UIAwesome\Html\Form\Values\SelectTag;
-use UIAwesome\Html\Helper\Enum;
-use UIAwesome\Html\Helper\Exception\Message;
-use UIAwesome\Html\Html;
-use UIAwesome\Html\Interop\{Block, Inline, Lists, MetadataBlock, MetadataVoid, Root, Table, Voids};
-use UIAwesome\Html\Tests\Provider\HtmlProvider;
+use uiawesome\html\core\interop\{Block, Inline, Lists, MetadataBlock, MetadataVoid, Root, Table, Voids};
+use uiawesome\html\form\values\SelectTag;
+use uiawesome\html\helper\Enum;
+use uiawesome\html\helper\exception\Message;
+use uiawesome\html\Html;
+use uiawesome\html\tests\provider\HtmlProvider;
 
 /**
  * Unit tests for {@see Html} static factory methods and the `el()` terminal shortcut.
@@ -221,7 +221,7 @@ final class HtmlTest extends TestCase
     {
         $methods = [];
 
-        foreach ((new ReflectionClass(Html::class))->getMethods(ReflectionMethod::IS_PUBLIC) as $method) {
+        foreach (new ReflectionClass(Html::class)->getMethods(ReflectionMethod::IS_PUBLIC) as $method) {
             if ($method->isStatic()) {
                 $methods[] = $method->getName();
             }
