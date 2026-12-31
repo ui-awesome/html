@@ -77,7 +77,7 @@ composer mutation-static
 
 Both scripts fail below a mutation score of 100 %.
 
-# Repository quality checks
+## Repository quality checks
 
 CI runs actionlint, codespell, EditorConfig Checker, markdownlint-cli2, Prettier and yamllint through the shared
 [yii2-framework/actions](https://github.com/yii2-framework/actions) quality workflow, at the version pinned in
