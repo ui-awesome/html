@@ -2,25 +2,26 @@
 
 declare(strict_types=1);
 
-namespace UIAwesome\Html;
+namespace uiawesome\html;
 
 use BackedEnum;
 use InvalidArgumentException;
 use Stringable;
-use UIAwesome\Html\Core\Html as CoreHtml;
-use UIAwesome\Html\Embedded\Img;
-use UIAwesome\Html\Flow\{Div, Hr, Main, P};
-use UIAwesome\Html\Form\{Button, Form, Option, Select, TextArea};
-use UIAwesome\Html\Form\Values\SelectTag;
-use UIAwesome\Html\Heading\{H1, H2, H3, H4, H5, H6};
-use UIAwesome\Html\Helper\Exception\Message;
-use UIAwesome\Html\Interop\{Block, Inline, Lists, MetadataBlock, MetadataVoid, Root, Table as TableTag, Voids};
-use UIAwesome\Html\List\{Li, Ol, Ul};
-use UIAwesome\Html\Palpable\A;
-use UIAwesome\Html\Phrasing\{Em, I, Label, Span, Strong};
-use UIAwesome\Html\Root\{Footer, Header};
-use UIAwesome\Html\Sectioning\{Article, Nav, Section};
-use UIAwesome\Html\Table\{Table, Td, Th, Tr};
+use uiawesome\html\core\Html as CoreHtml;
+use uiawesome\html\core\interop\{Block, Inline, Lists, MetadataBlock, MetadataVoid, Root, Voids};
+use uiawesome\html\core\interop\Table as TableTag;
+use uiawesome\html\embedded\Img;
+use uiawesome\html\flow\{Div, Hr, Main, P};
+use uiawesome\html\form\{Button, Form, Option, Select, TextArea};
+use uiawesome\html\form\values\SelectTag;
+use uiawesome\html\heading\{H1, H2, H3, H4, H5, H6};
+use uiawesome\html\helper\exception\Message;
+use uiawesome\html\list\{Li, Ol, Ul};
+use uiawesome\html\palpable\A;
+use uiawesome\html\phrasing\{Em, I, Label, Span, Strong};
+use uiawesome\html\root\{Footer, Header};
+use uiawesome\html\sectioning\{Article, Nav, Section};
+use uiawesome\html\table\{Table, Td, Th, Tr};
 
 use function implode;
 
@@ -95,8 +96,8 @@ final class Html
      * Resolves the tag kind from the library tag enumerations and dispatches to the matching renderer: void tags render
      * without content, inline tags render without surrounding line breaks, and every other tag renders as a block.
      *
-     * Content is encoded with {@see \UIAwesome\Html\Helper\Encode::content()} and attribute values with
-     * {@see \UIAwesome\Html\Helper\Encode::value()}, so untrusted input never reaches the output unescaped.
+     * Content is encoded with {@see \uiawesome\html\helper\Encode::content()} and attribute values with
+     * {@see \uiawesome\html\helper\Encode::value()}, so untrusted input never reaches the output unescaped.
      *
      * @param string $tag Tag name to render.
      * @param mixed[] $attributes Associative array of HTML attributes.
@@ -110,7 +111,7 @@ final class Html
     {
         $case = self::resolveTag($tag);
 
-        if ($case instanceof Voids || $case instanceof MetadataVoid) {
+        if (CoreHtml::isVoid($case)) {
             return CoreHtml::void($case, $attributes);
         }
 

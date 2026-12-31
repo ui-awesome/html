@@ -1,0 +1,705 @@
+<?php
+
+declare(strict_types=1);
+
+namespace uiawesome\html\tests\flow;
+
+use InvalidArgumentException;
+use PHPForge\Support\Stub\BackedString;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\TestCase;
+use uiawesome\html\core\attribute\validation\Syntax;
+use uiawesome\html\core\attribute\values\{ContentEditable, Direction, Draggable, GlobalAttribute, Role, Translate};
+use uiawesome\html\core\Markup;
+use uiawesome\html\flow\Div;
+use uiawesome\html\helper\Enum;
+use uiawesome\html\helper\exception\Message;
+
+use function implode;
+
+/**
+ * Unit tests for {@see Div} plus the universal attribute battery for the {@see \uiawesome\html\core\element\BaseBlock}
+ * render pipeline.
+ */
+#[Group('flow')]
+final class DivTest extends TestCase
+{
+    public function testContentEncodesValues(): void
+    {
+        self::assertSame(
+            '&lt;value&gt;',
+            Div::tag()
+                ->content('<value>')
+                ->getContent(),
+            'Content must be HTML-encoded.',
+        );
+    }
+
+    public function testGetAttributeReturnsDefaultWhenMissing(): void
+    {
+        self::assertSame(
+            'value',
+            Div::tag()
+                ->getAttribute('class', 'value'),
+            'Default fallback must be returned.',
+        );
+    }
+
+    public function testGetAttributesReturnsAssignedAttributes(): void
+    {
+        self::assertSame(
+            ['class' => 'value'],
+            Div::tag()
+                ->addAttribute('class', 'value')
+                ->getAttributes(),
+            'Assigned attributes must be returned.',
+        );
+    }
+
+    public function testHtmlDoesNotEncodeValues(): void
+    {
+        self::assertSame(
+            <<<HTML
+            <div>
+            <value>
+            </div>
+            HTML,
+            Div::tag()
+                ->content(new Markup('<value>'))
+                ->render(),
+            'Raw HTML content must be applied.',
+        );
+    }
+
+    public function testRenderWithAccesskey(): void
+    {
+        self::assertSame(
+            <<<HTML
+            <div accesskey="k">
+            </div>
+            HTML,
+            Div::tag()
+                ->accesskey('k')
+                ->render(),
+            "'accesskey' must be serialized.",
+        );
+    }
+
+    public function testRenderWithAddAriaAttribute(): void
+    {
+        self::assertSame(
+            <<<HTML
+            <div aria-label="value">
+            </div>
+            HTML,
+            Div::tag()
+                ->addAriaAttribute('label', 'value')
+                ->render(),
+            'ARIA attribute must be added.',
+        );
+    }
+
+    public function testRenderWithAddDataAttribute(): void
+    {
+        self::assertSame(
+            <<<HTML
+            <div data-value="value">
+            </div>
+            HTML,
+            Div::tag()
+                ->addDataAttribute('value', 'value')
+                ->render(),
+            'Data attribute must be added.',
+        );
+    }
+
+    public function testRenderWithAddEvent(): void
+    {
+        self::assertSame(
+            <<<HTML
+            <div onclick="alert(&apos;Clicked!&apos;)">
+            </div>
+            HTML,
+            Div::tag()
+                ->addEvent('click', "alert('Clicked!')")
+                ->render(),
+            'Event handler must be added.',
+        );
+    }
+
+    public function testRenderWithAriaAttributes(): void
+    {
+        self::assertSame(
+            <<<HTML
+            <div aria-controls="value" aria-label="value">
+            </div>
+            HTML,
+            Div::tag()
+                ->ariaAttributes(
+                    [
+                        'controls' => 'value',
+                        'label' => 'value',
+                    ],
+                )
+                ->render(),
+            'ARIA attribute map must be applied.',
+        );
+    }
+
+    public function testRenderWithAttributes(): void
+    {
+        self::assertSame(
+            <<<HTML
+            <div class="value">
+            </div>
+            HTML,
+            Div::tag()
+                ->attributes(['class' => 'value'])
+                ->render(),
+            'Attribute map must be applied.',
+        );
+    }
+
+    public function testRenderWithAutofocus(): void
+    {
+        self::assertSame(
+            <<<HTML
+            <div autofocus>
+            </div>
+            HTML,
+            Div::tag()
+                ->autofocus(true)
+                ->render(),
+            "'autofocus' must be serialized.",
+        );
+    }
+
+    public function testRenderWithBeginEnd(): void
+    {
+        self::assertSame(
+            <<<HTML
+            <div>
+            Content
+            </div>
+            HTML,
+            Div::tag()->begin() . 'Content' . Div::end(),
+            'begin/end must produce a complete element.',
+        );
+    }
+
+    public function testRenderWithClass(): void
+    {
+        self::assertSame(
+            <<<HTML
+            <div class="value">
+            </div>
+            HTML,
+            Div::tag()
+                ->class('value')
+                ->render(),
+            "'class' must be serialized.",
+        );
+    }
+
+    public function testRenderWithClassUsingEnum(): void
+    {
+        self::assertSame(
+            <<<HTML
+            <div class="value">
+            </div>
+            HTML,
+            Div::tag()
+                ->class(BackedString::VALUE)
+                ->render(),
+            "'class' must be serialized.",
+        );
+    }
+
+    public function testRenderWithContent(): void
+    {
+        self::assertSame(
+            <<<HTML
+            <div>
+            value
+            </div>
+            HTML,
+            Div::tag()
+                ->content('value')
+                ->render(),
+            'Bare element must render with no attributes.',
+        );
+    }
+
+    public function testRenderWithContentEditable(): void
+    {
+        self::assertSame(
+            <<<HTML
+            <div contenteditable="true">
+            </div>
+            HTML,
+            Div::tag()
+                ->contentEditable(true)
+                ->render(),
+            "'contentEditable' must be serialized.",
+        );
+    }
+
+    public function testRenderWithContentEditableUsingEnum(): void
+    {
+        self::assertSame(
+            <<<HTML
+            <div contenteditable="true">
+            </div>
+            HTML,
+            Div::tag()
+                ->contentEditable(ContentEditable::TRUE)
+                ->render(),
+            "'contentEditable' must be serialized.",
+        );
+    }
+
+    public function testRenderWithDataAttributes(): void
+    {
+        self::assertSame(
+            <<<HTML
+            <div data-value="value">
+            </div>
+            HTML,
+            Div::tag()
+                ->dataAttributes(['value' => 'value'])
+                ->render(),
+            'Data attribute map must be applied.',
+        );
+    }
+
+    public function testRenderWithDir(): void
+    {
+        self::assertSame(
+            <<<HTML
+            <div dir="ltr">
+            </div>
+            HTML,
+            Div::tag()
+                ->dir('ltr')
+                ->render(),
+            "'dir' must be serialized.",
+        );
+    }
+
+    public function testRenderWithDirUsingEnum(): void
+    {
+        self::assertSame(
+            <<<HTML
+            <div dir="ltr">
+            </div>
+            HTML,
+            Div::tag()
+                ->dir(Direction::LTR)
+                ->render(),
+            "'dir' must be serialized.",
+        );
+    }
+
+    public function testRenderWithDraggable(): void
+    {
+        self::assertSame(
+            <<<HTML
+            <div draggable="true">
+            </div>
+            HTML,
+            Div::tag()
+                ->draggable(true)
+                ->render(),
+            "'draggable' must be serialized.",
+        );
+    }
+
+    public function testRenderWithDraggableUsingEnum(): void
+    {
+        self::assertSame(
+            <<<HTML
+            <div draggable="true">
+            </div>
+            HTML,
+            Div::tag()
+                ->draggable(Draggable::TRUE)
+                ->render(),
+            "'draggable' must be serialized.",
+        );
+    }
+
+    public function testRenderWithEvents(): void
+    {
+        self::assertSame(
+            <<<HTML
+            <div onfocus="handleFocus()" onblur="handleBlur()">
+            </div>
+            HTML,
+            Div::tag()
+                ->events(
+                    [
+                        'focus' => 'handleFocus()',
+                        'blur' => 'handleBlur()',
+                    ],
+                )
+                ->render(),
+            'Event handler map must be applied.',
+        );
+    }
+
+    public function testRenderWithHidden(): void
+    {
+        self::assertSame(
+            <<<HTML
+            <div hidden>
+            </div>
+            HTML,
+            Div::tag()
+                ->hidden(true)
+                ->render(),
+            "'hidden' must be serialized.",
+        );
+    }
+
+    public function testRenderWithId(): void
+    {
+        self::assertSame(
+            <<<HTML
+            <div id="value">
+            </div>
+            HTML,
+            Div::tag()
+                ->id('value')
+                ->render(),
+            "'id' must be serialized.",
+        );
+    }
+
+    public function testRenderWithLang(): void
+    {
+        self::assertSame(
+            <<<HTML
+            <div lang="en">
+            </div>
+            HTML,
+            Div::tag()
+                ->lang('en')
+                ->render(),
+            "'lang' must be serialized.",
+        );
+    }
+
+    public function testRenderWithMicroData(): void
+    {
+        self::assertSame(
+            <<<HTML
+            <div itemid="https://example.com/item" itemprop="name" itemref="info" itemscope itemtype="https://schema.org/Thing">
+            </div>
+            HTML,
+            Div::tag()
+                ->itemId('https://example.com/item')
+                ->itemProp('name')
+                ->itemRef('info')
+                ->itemScope(true)
+                ->itemType('https://schema.org/Thing')
+                ->render(),
+            'Microdata attributes must be serialized.',
+        );
+    }
+
+    public function testRenderWithRemoveAriaAttribute(): void
+    {
+        self::assertSame(
+            <<<HTML
+            <div>
+            </div>
+            HTML,
+            Div::tag()
+                ->addAriaAttribute('label', 'value')
+                ->removeAriaAttribute('label')
+                ->render(),
+            'ARIA attribute must be removed.',
+        );
+    }
+
+    public function testRenderWithRemoveAttribute(): void
+    {
+        self::assertSame(
+            <<<HTML
+            <div>
+            </div>
+            HTML,
+            Div::tag()
+                ->addAttribute('class', 'value')
+                ->removeAttribute('class')
+                ->render(),
+            'Attribute must be removed.',
+        );
+    }
+
+    public function testRenderWithRemoveDataAttribute(): void
+    {
+        self::assertSame(
+            <<<HTML
+            <div>
+            </div>
+            HTML,
+            Div::tag()
+                ->addDataAttribute('value', 'value')
+                ->removeDataAttribute('value')
+                ->render(),
+            'Data attribute must be removed.',
+        );
+    }
+
+    public function testRenderWithRemoveEvent(): void
+    {
+        self::assertSame(
+            <<<HTML
+            <div>
+            </div>
+            HTML,
+            Div::tag()
+                ->addEvent('click', "alert('Clicked!')")
+                ->removeEvent('click')
+                ->render(),
+            'Event handler must be removed.',
+        );
+    }
+
+    public function testRenderWithRole(): void
+    {
+        self::assertSame(
+            <<<HTML
+            <div role="banner">
+            </div>
+            HTML,
+            Div::tag()
+                ->role('banner')
+                ->render(),
+            "'role' must be serialized.",
+        );
+    }
+
+    public function testRenderWithRoleUsingEnum(): void
+    {
+        self::assertSame(
+            <<<HTML
+            <div role="banner">
+            </div>
+            HTML,
+            Div::tag()
+                ->role(Role::BANNER)
+                ->render(),
+            "'role' must be serialized.",
+        );
+    }
+
+    public function testRenderWithSetAttribute(): void
+    {
+        self::assertSame(
+            <<<HTML
+            <div class="value">
+            </div>
+            HTML,
+            Div::tag()
+                ->addAttribute('class', 'value')
+                ->render(),
+            'Arbitrary attribute must be added.',
+        );
+    }
+
+    public function testRenderWithSetAttributeUsingEnum(): void
+    {
+        self::assertSame(
+            <<<HTML
+            <div title="value">
+            </div>
+            HTML,
+            Div::tag()
+                ->addAttribute(GlobalAttribute::TITLE, 'value')
+                ->render(),
+            'Arbitrary attribute must be added.',
+        );
+    }
+
+    public function testRenderWithSpellcheck(): void
+    {
+        self::assertSame(
+            <<<HTML
+            <div spellcheck="true">
+            </div>
+            HTML,
+            Div::tag()
+                ->spellcheck(true)
+                ->render(),
+            "'spellcheck' must be serialized.",
+        );
+    }
+
+    public function testRenderWithStyle(): void
+    {
+        self::assertSame(
+            <<<HTML
+            <div style='value'>
+            </div>
+            HTML,
+            Div::tag()
+                ->style('value')
+                ->render(),
+            "'style' must be serialized.",
+        );
+    }
+
+    public function testRenderWithTabindex(): void
+    {
+        self::assertSame(
+            <<<HTML
+            <div tabindex="3">
+            </div>
+            HTML,
+            Div::tag()
+                ->tabIndex(3)
+                ->render(),
+            "'tabindex' must be serialized.",
+        );
+    }
+
+    public function testRenderWithTitle(): void
+    {
+        self::assertSame(
+            <<<HTML
+            <div title="value">
+            </div>
+            HTML,
+            Div::tag()
+                ->title('value')
+                ->render(),
+            "'title' must be serialized.",
+        );
+    }
+
+    public function testRenderWithToString(): void
+    {
+        self::assertSame(
+            <<<HTML
+            <div>
+            </div>
+            HTML,
+            (string) Div::tag(),
+            'Casting to string must produce HTML.',
+        );
+    }
+
+    public function testRenderWithTranslate(): void
+    {
+        self::assertSame(
+            <<<HTML
+            <div translate="no">
+            </div>
+            HTML,
+            Div::tag()
+                ->translate(false)
+                ->render(),
+            "'translate' must be serialized.",
+        );
+    }
+
+    public function testRenderWithTranslateUsingEnum(): void
+    {
+        self::assertSame(
+            <<<HTML
+            <div translate="no">
+            </div>
+            HTML,
+            Div::tag()
+                ->translate(Translate::NO)
+                ->render(),
+            "'translate' must be serialized.",
+        );
+    }
+
+    public function testThrowInvalidArgumentExceptionWhenSettingContentEditable(): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage(
+            Message::VALUE_NOT_IN_LIST->getMessage(
+                'invalid-value',
+                GlobalAttribute::CONTENTEDITABLE->value,
+                implode("', '", Enum::normalizeStringArray(ContentEditable::cases())),
+            ),
+        );
+
+        Div::tag()->contentEditable('invalid-value');
+    }
+
+    public function testThrowInvalidArgumentExceptionWhenSettingDir(): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage(
+            Message::VALUE_NOT_IN_LIST->getMessage(
+                'invalid-value',
+                GlobalAttribute::DIR->value,
+                implode("', '", Enum::normalizeStringArray(Direction::cases())),
+            ),
+        );
+
+        Div::tag()->dir('invalid-value');
+    }
+
+    public function testThrowInvalidArgumentExceptionWhenSettingDraggable(): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage(
+            Message::VALUE_NOT_IN_LIST->getMessage(
+                'invalid-value',
+                GlobalAttribute::DRAGGABLE->value,
+                implode("', '", Enum::normalizeStringArray(Draggable::cases())),
+            ),
+        );
+
+        Div::tag()->draggable('invalid-value');
+    }
+
+    public function testThrowInvalidArgumentExceptionWhenSettingRole(): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage(
+            \uiawesome\html\core\attribute\exception\Message::ATTRIBUTE_INVALID_VALUE->getMessage(
+                'widget',
+                GlobalAttribute::ROLE->value,
+                Syntax::ROLES->expected(),
+            ),
+        );
+
+        Div::tag()->role('widget');
+    }
+
+    public function testThrowInvalidArgumentExceptionWhenSettingTabindex(): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage(
+            \uiawesome\html\core\attribute\exception\Message::ATTRIBUTE_INVALID_VALUE->getMessage(
+                'invalid-value',
+                GlobalAttribute::TABINDEX->value,
+                Syntax::INTEGER->expected(),
+            ),
+        );
+
+        Div::tag()->tabIndex('invalid-value');
+    }
+
+    public function testThrowInvalidArgumentExceptionWhenSettingTranslate(): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage(
+            Message::VALUE_NOT_IN_LIST->getMessage(
+                'invalid-value',
+                GlobalAttribute::TRANSLATE->value,
+                implode("', '", Enum::normalizeStringArray(Translate::cases())),
+            ),
+        );
+
+        Div::tag()->translate('invalid-value');
+    }
+}

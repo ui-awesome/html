@@ -36,40 +36,40 @@
 ### Installation
 
 ```bash
-composer require ui-awesome/html:^0.7
+composer require ui-awesome/html:^0.8
 ```
 
 ### Quick start
 
 This package provides immutable, fluent wrapper classes for common HTML elements.
 
-It supports safe content encoding via `content()`, raw HTML via `html()`, and composition using element instances.
+`content()` encodes text and nests elements, in any combination.
 
 #### Document skeleton + composition + immutability
 
 ```php
-use UIAwesome\Html\Flow\{Div, Main, P};
-use UIAwesome\Html\Heading\H1;
-use UIAwesome\Html\Metadata\{Link, Meta, Title};
-use UIAwesome\Html\Palpable\A;
-use UIAwesome\Html\Root\{Body, Head, Html};
+use uiawesome\html\flow\{Div, Main, P};
+use uiawesome\html\heading\H1;
+use uiawesome\html\metadata\{Link, Meta, Title};
+use uiawesome\html\palpable\A;
+use uiawesome\html\root\{Body, Head, Html};
 
 $baseLink = A::tag()->class('nav-link');
 
 echo Html::tag()
     ->lang('en')
-    ->html(
-        Head::tag()->html(
+    ->content(
+        Head::tag()->content(
             Meta::tag()->charset('utf-8'),
             Meta::tag()->name('viewport')->content('width=device-width, initial-scale=1'),
             Title::tag()->content('UI Awesome HTML'),
             Link::tag()->rel('stylesheet')->href('/assets/app.css'),
         ),
-        Body::tag()->class('app')->html(
-            Main::tag()->class('container')->html(
+        Body::tag()->class('app')->content(
+            Main::tag()->class('container')->content(
                 H1::tag()->content('UI Awesome HTML'),
                 P::tag()->content('Build HTML with a fluent, immutable API.'),
-                Div::tag()->class('nav')->html(
+                Div::tag()->class('nav')->content(
                     $baseLink->href('/docs')->content('Documentation'),
                     $baseLink->href('/github')->content('GitHub'),
                 ),
@@ -79,20 +79,42 @@ echo Html::tag()
     ->render();
 ```
 
-#### Safe content vs raw HTML
+#### Text, elements and trusted markup
 
 ```php
-use UIAwesome\Html\Flow\Div;
+use uiawesome\html\core\Markup;
+use uiawesome\html\flow\Div;
+use uiawesome\html\phrasing\Strong;
 
 echo Div::tag()->content('<strong>encoded</strong>')->render();
 // <div>
 // &lt;strong&gt;encoded&lt;/strong&gt;
 // </div>
 
-echo Div::tag()->html('<strong>raw</strong>')->render();
+echo Div::tag()->content('Tea & ', Strong::tag()->content('coffee'))->render();
 // <div>
-// <strong>raw</strong>
+// Tea &amp; <strong>coffee</strong>
 // </div>
+
+echo Div::tag()->content(new Markup('<strong>trusted</strong>'))->render();
+// <div>
+// <strong>trusted</strong>
+// </div>
+```
+
+A string is text. An element renders its own markup, and `Markup` holds a string of trusted markup. `prefix()` and
+`suffix()` of inline and input elements follow the same rule, while `template()` takes markup. Purify markup that comes
+from users first, for example with [`ui-awesome/html-purifier`](https://github.com/ui-awesome/html-purifier), a separate
+package:
+
+```php
+use uiawesome\html\core\Markup;
+use uiawesome\html\flow\Div;
+use uiawesome\html\purifier\Purifier;
+
+$purifier = new Purifier();
+
+echo Div::tag()->content(new Markup($purifier->purify($comment)))->render();
 ```
 
 #### Powerful list composition
@@ -100,7 +122,7 @@ echo Div::tag()->html('<strong>raw</strong>')->render();
 Create ordered lists, unordered lists, and description lists with a fluent API.
 
 ```php
-use UIAwesome\Html\List\{Dl, Ol, Ul};
+use uiawesome\html\list\{Dl, Ol, Ul};
 
 // Unordered list with items
 $features = Ul::tag()
@@ -141,7 +163,7 @@ Build selects and choice lists from typed objects. Selection state stays on the 
 keeps its own submitted value.
 
 ```php
-use UIAwesome\Html\Form\{CheckboxList, ChoiceItem, Option, Select};
+use uiawesome\html\form\{CheckboxList, ChoiceItem, Option, Select};
 
 $pet = Select::tag()
     ->name('pet')
@@ -164,12 +186,35 @@ $channels = CheckboxList::tag()
 $html = $pet->render() . PHP_EOL . $channels->render();
 ```
 
+#### Attribute values from the HTML standard
+
+Setters reject the values that the HTML standard does not define, so invalid markup fails where it is written.
+
+```php
+use uiawesome\html\embedded\Img;
+use uiawesome\html\form\Form;
+
+echo Form::tag()->method('POST')->render();
+// <form method="POST">
+// </form>
+
+echo Img::tag()->src('/logo.svg')->alt('')->width(120)->render();
+// <img src="/logo.svg" alt="" width="120">
+
+Img::tag()->width('10%');
+// InvalidArgumentException: Invalid value '10%' for attribute 'width'. Expected: 'value >= 0'.
+```
+
+`null` removes an attribute. An empty string renders only where the standard gives it a meaning, such as `alt=""` or
+`value=""`. It throws where a value is required, such as in `src('')` or `name('')`, and renders nothing in any other
+attribute, such as `placeholder('')`.
+
 ## Enum content
 
 Pass enum cases directly to any block or inline tag's `content()` method:
 
 ```php
-use UIAwesome\Html\Flow\P;
+use uiawesome\html\flow\P;
 
 enum ContentMessage: string
 {
@@ -177,18 +222,20 @@ enum ContentMessage: string
 }
 
 echo P::tag()->content(ContentMessage::GUIDANCE)->render();
+// <p>
+// Capture &lt;events&gt; &amp; inspect them.
+// </p>
 ```
 
 The enum value is HTML-encoded, not inserted as raw markup. Integer-backed enums preserve zero, and pure enums use their
-name. Multiple arguments and chained calls append content in order without mutating the original tag. `html()` remains
-the explicit API for trusted raw HTML. See [UPGRADE.md](UPGRADE.md) before upgrading custom implementations or overrides
-of `content()`.
+name. Multiple arguments and chained calls append content in order without mutating the original tag. See
+[UPGRADE.md](UPGRADE.md) before upgrading custom implementations or overrides of `content()`.
 
 ## Documentation
 
 Practical guides for typed HTML elements, package checks, and upgrades.
 
-- 📦 [Upgrade Guide](https://github.com/ui-awesome/html/blob/main/UPGRADE.md)
+- 📦 [Upgrade Guide](UPGRADE.md)
 - 🧪 [Testing Guide](https://github.com/ui-awesome/html/blob/main/docs/testing.md)
 
 The guides and the [API reference](https://yii2-framework.github.io/docs/extensions/html/reference/) generated from the
@@ -210,7 +257,7 @@ that revision.
 
 ## Package information
 
-[![PHP](https://img.shields.io/badge/%3E%3D8.3-777BB4.svg?style=for-the-badge&logo=php&logoColor=white)](https://www.php.net/releases/8.3/en.php)
+[![PHP](https://img.shields.io/badge/%3E%3D8.4-777BB4.svg?style=for-the-badge&logo=php&logoColor=white)](https://www.php.net/releases/8.4/en.php)
 [![Latest Stable Version](https://img.shields.io/packagist/v/ui-awesome/html.svg?style=for-the-badge&logo=packagist&logoColor=white&label=Stable)](https://packagist.org/packages/ui-awesome/html)
 [![Total Downloads](https://img.shields.io/packagist/dt/ui-awesome/html.svg?style=for-the-badge&logo=composer&logoColor=white&label=Downloads)](https://packagist.org/packages/ui-awesome/html)
 
