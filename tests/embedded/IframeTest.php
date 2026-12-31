@@ -133,6 +133,20 @@ final class IframeTest extends TestCase
         );
     }
 
+    public function testRenderWithSandboxTokenOfTheStorageAccessApi(): void
+    {
+        self::assertSame(
+            <<<HTML
+            <iframe sandbox="allow-scripts allow-storage-access-by-user-activation">
+            </iframe>
+            HTML,
+            Iframe::tag()
+                ->sandbox('allow-scripts allow-storage-access-by-user-activation')
+                ->render(),
+            "'sandbox' must accept the token of the Storage Access API.",
+        );
+    }
+
     public function testRenderWithSrc(): void
     {
         self::assertSame(

@@ -79,8 +79,7 @@ final class TextArea extends BaseBlock implements FormControlInterface, Placehol
     /**
      * Sets the `wrap` attribute.
      *
-     * @param string|UnitEnum|null $value Line-wrapping behavior ('hard', 'soft', or 'off'), or `null` to remove the
-     * attribute.
+     * @param string|UnitEnum|null $value Line-wrapping behavior (`hard` or `soft`), or `null` to remove the attribute.
      *
      * @throws InvalidArgumentException if the provided value is not valid.
      *

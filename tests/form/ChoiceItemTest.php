@@ -30,6 +30,21 @@ final class ChoiceItemTest extends TestCase
         );
     }
 
+    public function testRenderWithLabelAttributeOfTheListRemoved(): void
+    {
+        self::assertSame(
+            <<<HTML
+            <input type="checkbox">
+            <label class="item">Yes</label>
+            HTML,
+            ChoiceItem::tag()
+                ->label('Yes')
+                ->labelAttributes(['class' => 'item', 'title' => null])
+                ->render(InputCheckbox::tag(), [], null, null, null, false, ['title' => 'Default']),
+            'Removal made on the item must take away the attribute of the list.',
+        );
+    }
+
     public function testRenderWithLabelClassesInAnyOrder(): void
     {
         $item = ChoiceItem::tag()->label('Yes');

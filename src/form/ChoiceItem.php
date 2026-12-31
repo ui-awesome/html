@@ -52,7 +52,8 @@ final class ChoiceItem
     /**
      * Sets attributes applied to the item label.
      *
-     * Merges with the attributes already configured, so consecutive calls accumulate.
+     * Merges with the attributes already configured, so consecutive calls accumulate. `null` removes an attribute, also
+     * one that the list gives to the labels of its items.
      *
      * @param mixed[] $values Label attributes indexed by attribute name.
      *
@@ -61,7 +62,11 @@ final class ChoiceItem
     public function labelAttributes(array $values): self
     {
         $new = clone $this;
-        $new->labelAttributes = Attributes::merge($new->labelAttributes, $values);
+        $new->labelAttributes = [
+            ...Attributes::merge($new->labelAttributes, $values),
+            // A removal stays until the item renders, to take away the attribute that its list gives.
+            ...array_filter($values, static fn(mixed $value): bool => $value === null),
+        ];
 
         return $new;
     }

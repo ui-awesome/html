@@ -62,6 +62,11 @@ enum Sandbox: string
     case ALLOW_SCRIPTS = 'allow-scripts';
 
     /**
+     * Allows the content to request access to its unpartitioned storage, as the Storage Access API defines.
+     */
+    case ALLOW_STORAGE_ACCESS_BY_USER_ACTIVATION = 'allow-storage-access-by-user-activation';
+
+    /**
      * Allows navigating the top-level document.
      */
     case ALLOW_TOP_NAVIGATION = 'allow-top-navigation';
